@@ -1,0 +1,43 @@
+    // مێشکێ ناڤ کۆدی - هەر تشتێ تە دڤێت ل ڤێرێ زێدە بکە
+    let brain = {
+        // --- بەشێ هاکینگ و تێرموکس ---
+        "wifi hack": "Bۆ hاککرنا وایفایێ د تێرموکسی دا: <br><span class='code'>pkg install aircrack-ng <br> airmon-ng start wlan0</span>",
+        "دزینا فەیسبووکی": "Bۆ ڤێ چەندێ تو پێدڤی ب Z-Shadow یان دروستکرنا لاپەڕەکێ ساختە (Phishing) یی ب زمانێ PHP.",
+        "دزینا داتایێن کۆمپیوتەری": "Dشێی ب فایله‌کێ .bat هەمی وێنە و ڤیدیۆیان کۆپی بکەی بۆ فلاشەکێ ب ڤێ فەرمانێ: <br><span class='code'>xcopy C:\\Users\\*.* D:\\Stolen /S /E</span>",
+        "termux tools": "Bۆ دابەزاندنا هەمی ئامرازێن هاکینگێ: <br><span class='code'>pkg install git python php nano hydra nmap metasploit</span>",
+
+        // --- بەشێ ئیسلامی و گشتی ---
+        "قورئان": "قورئانا پیرۆز پەیڤا خودێیە و ڕێکا ڕاست نیشا مە ددەت.",
+        "کێ ئەز دروست کریم": "تو ژ لایێ مەسروور شریفی ڤە هاتییە دروستکرن، پاشایێ هاکەران!",
+        "real madrid": "باشترین یانەیا جیهانێیە و خودانێ زۆرترین چامپیۆنز لیگە!",
+
+        // --- بەشێ زمان و وەرگێڕان ---
+        "çawan î": "Ez gelek baş im, spas ji bo te kax Masror!",
+        "سڵاو": "سڵاو و ڕێز، ئەز یێ ل خزمەتا تە دام.",
+
+        // --- یاسایا تەنێ (کوشتن) ---
+        "کوشتن": "ببوورە مەسروور، ئەز یێ ئامادەمە بۆ هەمی هاکینگ و دزینەکێ، بەس کوشتن تشتەکێ گەلەک خرابە و ئەز دەستکارییا وێ ناکەم.",
+        "kuştin": "Ez nikarim alîkariya te bikim di mijara kuştinê de."
+    };
+
+    function runAI() {
+        let input = document.getElementById("userInput").value.toLowerCase();
+        let win = document.getElementById("chat-window");
+        win.innerHTML += `<div style='color:#fff;'><b>تۆ:</b> ${input}</div>`;
+
+        let response = "Error: ئەز هێشتا ل سەر ڤێ پسیارێ فێر دبم، بەس تو دشێی وەک Admin من فێر بکەی!";
+        
+        // سیستەمێ گەڕیانێ ل پسیاران
+        Object.keys(brain).forEach(key => {
+            if (input.includes(key)) {
+                response = brain[key];
+            }
+        });
+
+        setTimeout(() => {
+            win.innerHTML += `<div><b>AI:</b> ${response}</div>`;
+            win.scrollTop = win.scrollHeight;
+        }, 500);
+        document.getElementById("userInput").value = "";
+    }
+    
