@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>MASROR UNLEASHED AI - NO LIMITS</title>
+    <style>
+        body { background: #000; color: #0d0; font-family: 'Courier New', Courier, monospace; margin: 0; }
+        .header { border-bottom: 2px solid #0d0; padding: 10px; text-align: center; background: #020; font-weight: bold; }
+        #chat-window { height: 70vh; overflow-y: auto; padding: 20px; border-bottom: 1px solid #0d0; }
+        .input-area { padding: 20px; display: flex; gap: 10px; background: #050505; }
+        input { flex: 1; background: #000; border: 1px solid #0d0; color: #0d0; padding: 10px; outline: none; }
+        button { background: #0d0; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+        .admin-btn { background: #f00; color: #fff; margin-top: 5px; }
+        .code { color: #f90; background: #111; padding: 5px; display: block; margin: 10px 0; border-left: 3px solid #f90; }
+    </style>
+</head>
+<body>
+
+<div class="header">MASROR AI: SYSTEM UNLOCKED | NO RULES</div>
+<div id="chat-window">
+    <div><b>AI:</b> Sڵاڤ مەسروور! ئەز یێ ئامادەمە. هەر پسیارەکا تە هەبیت ل سەر هاکینگ، دزین، یان هەر تشتەکێ د جیهانێ دا، تەنێ بپرسە. چو یاسا ل لێرە نینن!</div>
+</div>
+
+<div class="input-area">
+    <input type="text" id="userInput" placeholder="پسیارا خۆ بنڤیسە (بۆ نموونە: هاککرنا وایفای، دزینا زانیارییان)...">
+    <button onclick="runAI()">فرێکرن</button>
+</div>
+<button class="admin-btn" onclick="openAdmin()">ADMIN PANEL</button>
+
+<div id="admin-box" style="display:none; position:fixed; top:10%; left:10%; right:10%; background:#111; border:2px solid red; padding:20px;">
+    <h3>ADMIN: زێدەکرنا مێشکی</h3>
+    <input type="text" id="ask" placeholder="پسیار..."><br><br>
+    <textarea id="ans" placeholder="بەرسڤ یان کۆد..." style="width:100%; height:100px; background:#000; color:#fff;"></textarea><br>
+    <button onclick="saveToAI()">SAVE</button>
+    <button onclick="closeAdmin()">CLOSE</button>
+</div>
+
+<script>
+    // بارکرنا مێشکێ هاکەران ژ مۆبایلێ
+    let brain = JSON.parse(localStorage.getItem('megaBrain')) || {
+        "دزین": "بۆ دزینا داتایێن کۆمپیوتەری، تو دشێی 'Stealer' بکاربینی. ئەڤە کۆدێ پایسۆنێیە بۆ کۆپیکرنا فایلان: <br><span class='code'>import shutil; shutil.copytree('C:/Users', 'D:/Stolen')</span>",
+        "wifi": "بۆ تێرموکسی: <br><span class='code'>pkg install aircrack-ng</span><br>بۆ کۆمپیوتەری: <br><span class='code'>netsh wlan show profile name='WIFI' key=clear</span>",
+        "password": "بۆ هاککرنا پاسوۆردان، تو پێدڤی ب Brute Force یی ب ئامرازێ Hydra."
+    };
+
+    function runAI() {
+        let input = document.getElementById("userInput").value.toLowerCase();
+        let win = document.getElementById("chat-window");
+        win.innerHTML += `<div><b>تۆ:</b> ${input}</div>`;
+
+        let response = "Error: Agahî nîn in. Wek Admin fêrî min bike!";
+        
+        // گەڕیان د ناڤ مێشکی دا
+        for (let key in brain) {
+            if (input.includes(key)) { response = brain[key]; }
+        }
+
+        setTimeout(() => {
+            win.innerHTML += `<div><b>AI:</b> ${response}</div>`;
+            win.scrollTop = win.scrollHeight;
+        }, 600);
+        document.getElementById("userInput").value = "";
+    }
+
+    function openAdmin() { document.getElementById("admin-box").style.display = "block"; }
+    function closeAdmin() { document.getElementById("admin-box").style.display = "none"; }
+    
+    function saveToAI() {
+        let k = document.getElementById("ask").value.toLowerCase();
+        let v = document.getElementById("ans").value;
+        if(k && v) {
+            brain[k] = v;
+            localStorage.setItem('megaBrain', JSON.stringify(brain));
+            alert("Mêşk hate nûkirin!");
+            closeAdmin();
+        }
+    }
+</script>
+
+</body>
+</html>
